@@ -1,6 +1,6 @@
-# Notebook: DataTXFF2.ipynb — Project README
+# Notebook: AI-Powered_Breast_Cancer_Model.ipynb — Project README
 
-This README documents everything performed in the notebook `DataTXFF2.ipynb` (located in this folder). It summarizes the purpose, dataset, preprocessing, model architecture, training and evaluation procedures, and instructions to reproduce the results locally or in Google Colab.
+This README documents everything performed in the notebook `AI-Powered_Breast_Cancer_Model.ipynb` (located in this folder). It summarizes the purpose, dataset, preprocessing, model architecture, training and evaluation procedures, and instructions to reproduce the results locally or in Google Colab.
 
 ## 1. Project goal
 
@@ -125,7 +125,7 @@ When running locally, adjust the path to a writable directory.
 
 1. Create a Python environment and install dependencies (see section 2).
 2. Place the dataset on your machine and update `data_dir` (cells that mount Google Drive must be adjusted or removed).
-3. Open `DataTXFF2.ipynb` in Jupyter / VS Code / Colab.
+3. Open `AI-Powered_Breast_Cancer_Model.ipynb` in Jupyter / VS Code / Colab.
 4. Run cells in order. Key cells you may need to edit:
    - Paths where the notebook mounts Google Drive or uses `/content/drive/...` (replace with `d:\path\to\Dataset_BUSI_with_GT` or similar on Windows).
    - If not using Google Colab, remove `drive.mount()` calls and `from google.colab import drive` imports.
@@ -145,35 +145,3 @@ Then open the notebook and run.
 - Inputs: folder containing `benign/` and `malignant/` images and corresponding mask files (mask filenames include `_mask`).
 - Outputs: trained Attention U-Net model file (`.h5`), visualizations (matplotlib figures), printed evaluation metrics, and predictions for test images.
 - Data shapes: images shaped to (SIZE, SIZE, 3) and masks (SIZE, SIZE, 1), with SIZE=256 in the notebook.
-
-## 13. Edge cases & notes
-
-- Missing or mismatched image/mask file pairs: the notebook attempts to pair by filename; mismatches will cause missing examples and should be checked.
-- Large datasets / memory: the notebook loads all images into memory with `load_images(...)`. If dataset is large, switch to generator-based loading to avoid memory pressure.
-- Class imbalance: the notebook undersamples the majority class to balance training; alternative strategies: oversampling, weighted loss, or focal loss.
-- Device differences: training times and determinism vary between CPU/GPU and TF versions.
-
-## 14. Next steps & suggested improvements
-
-- Add explicit unit tests for data loaders (small sample files).
-- Replace full in-memory dataset loading with a tf.data pipeline if dataset grows.
-- Try dice loss or focal loss for improved segmentation handling of imbalance.
-- Add model checkpointing during training to keep best model by validation IoU.
-- Add a small inference script to load `.h5` model and run predictions on an arbitrary image folder.
-
-## 15. Contact / provenance
-
-This README was generated automatically by summarizing the contents of `DataTXFF2.ipynb`. If you need a version with additional details (full code blocks or a runnable script extracted from the notebook), I can add that as a separate `train.py` or `inference.py`.
-
----
-
-Files in this folder:
-
-- `DataTXFF2.ipynb` — original notebook described here.
-
-If you want, I can also:
-- extract the notebook into a modular Python package (data loading, model, train, evaluate scripts),
-- produce a small `requirements.txt`, or
-- add an inference script and a short test dataset and unit tests.
-
-Please tell me which of those you'd like next.
